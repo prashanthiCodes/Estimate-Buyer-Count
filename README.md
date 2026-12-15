@@ -1,0 +1,13 @@
+# Estimate-Buyer-Count
+
+**Live dashboard: https://prashanthicodes.github.io/Estimate-Buyer-Count/**
+
+How many North Lawndale households could potentially afford a home, and how that count changes when a financial gap is covered. Covers the whole community and its 14 census tracts, for single-family and two- to four-unit homes.
+
+Results are modeled estimates. They are not confirmed buyers or mortgage approvals.
+
+- `index.html` is the page. It is plain HTML, CSS and JavaScript with no build step.
+- `js/` holds the calculations and charts, `data/` the figures the page uses.
+- `docs/methodology.md` explains the formulas, assumptions and sources.
+
+Update the data: `node tools/build-data.mjs <workbook.xlsx>`. Run the tests: `node tests/run-tests.mjs` (needs Python with openpyxl).

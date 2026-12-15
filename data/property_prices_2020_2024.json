@@ -1,0 +1,298 @@
+{
+ "tracts": [
+  {
+   "GEOID": "17031290900",
+   "TRACT_NUMBER": "2909",
+   "DISPLAY_NAME": "Tract 2909",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 200000,
+     "count": 39
+    },
+    "u2": {
+     "median": 228000,
+     "count": 79
+    },
+    "u34": {
+     "median": 300000,
+     "count": 36
+    }
+   }
+  },
+  {
+   "GEOID": "17031291200",
+   "TRACT_NUMBER": "2912",
+   "DISPLAY_NAME": "Tract 2912",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 239000,
+     "count": 5
+    },
+    "u2": {
+     "median": 294500,
+     "count": 30
+    },
+    "u34": {
+     "median": 275000,
+     "count": 13
+    }
+   }
+  },
+  {
+   "GEOID": "17031291600",
+   "TRACT_NUMBER": "2916",
+   "DISPLAY_NAME": "Tract 2916",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 165000,
+     "count": 1
+    },
+    "u2": {
+     "median": 335000,
+     "count": 7
+    },
+    "u34": {
+     "median": 395000,
+     "count": 4
+    }
+   }
+  },
+  {
+   "GEOID": "17031292200",
+   "TRACT_NUMBER": "2922",
+   "DISPLAY_NAME": "Tract 2922",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 191500,
+     "count": 9
+    },
+    "u2": {
+     "median": 230500,
+     "count": 74
+    },
+    "u34": {
+     "median": 325000,
+     "count": 23
+    }
+   }
+  },
+  {
+   "GEOID": "17031292400",
+   "TRACT_NUMBER": "2924",
+   "DISPLAY_NAME": "Tract 2924",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 199500,
+     "count": 8
+    },
+    "u2": {
+     "median": 287000,
+     "count": 43
+    },
+    "u34": {
+     "median": 298000,
+     "count": 18
+    }
+   }
+  },
+  {
+   "GEOID": "17031292500",
+   "TRACT_NUMBER": "2925",
+   "DISPLAY_NAME": "Tract 2925",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 174500,
+     "count": 20
+    },
+    "u2": {
+     "median": 240000,
+     "count": 58
+    },
+    "u34": {
+     "median": 156500,
+     "count": 23
+    }
+   }
+  },
+  {
+   "GEOID": "17031838600",
+   "TRACT_NUMBER": "8386",
+   "DISPLAY_NAME": "Tract 8386",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": null,
+     "count": 0
+    },
+    "u2": {
+     "median": 288000,
+     "count": 14
+    },
+    "u34": {
+     "median": 347500,
+     "count": 6
+    }
+   }
+  },
+  {
+   "GEOID": "17031838700",
+   "TRACT_NUMBER": "8387",
+   "DISPLAY_NAME": "Tract 8387",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 195500,
+     "count": 12
+    },
+    "u2": {
+     "median": 272500,
+     "count": 58
+    },
+    "u34": {
+     "median": 303500,
+     "count": 31
+    }
+   }
+  },
+  {
+   "GEOID": "17031841500",
+   "TRACT_NUMBER": "8415",
+   "DISPLAY_NAME": "Tract 8415",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 229500,
+     "count": 6
+    },
+    "u2": {
+     "median": 300250,
+     "count": 52
+    },
+    "u34": {
+     "median": 298500,
+     "count": 24
+    }
+   }
+  },
+  {
+   "GEOID": "17031843000",
+   "TRACT_NUMBER": "8430",
+   "DISPLAY_NAME": "Tract 8430",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 247500,
+     "count": 2
+    },
+    "u2": {
+     "median": 248000,
+     "count": 34
+    },
+    "u34": {
+     "median": 270000,
+     "count": 20
+    }
+   }
+  },
+  {
+   "GEOID": "17031843100",
+   "TRACT_NUMBER": "8431",
+   "DISPLAY_NAME": "Tract 8431",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 517750,
+     "count": 2
+    },
+    "u2": {
+     "median": 271000,
+     "count": 22
+    },
+    "u34": {
+     "median": 214000,
+     "count": 10
+    }
+   }
+  },
+  {
+   "GEOID": "17031843300",
+   "TRACT_NUMBER": "8433",
+   "DISPLAY_NAME": "Tract 8433",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 137500,
+     "count": 2
+    },
+    "u2": {
+     "median": 387000,
+     "count": 8
+    },
+    "u34": {
+     "median": 440000,
+     "count": 6
+    }
+   }
+  },
+  {
+   "GEOID": "17031843400",
+   "TRACT_NUMBER": "8434",
+   "DISPLAY_NAME": "Tract 8434",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 145000,
+     "count": 11
+    },
+    "u2": {
+     "median": 159000,
+     "count": 21
+    },
+    "u34": {
+     "median": 106000,
+     "count": 11
+    }
+   }
+  },
+  {
+   "GEOID": "17031844700",
+   "TRACT_NUMBER": "8447",
+   "DISPLAY_NAME": "Tract 8447",
+   "COMMUNITY": "North Lawndale",
+   "prices": {
+    "sf": {
+     "median": 225500,
+     "count": 17
+    },
+    "u2": {
+     "median": 259250,
+     "count": 44
+    },
+    "u34": {
+     "median": 234500,
+     "count": 18
+    }
+   }
+  }
+ ],
+ "pooled": {
+  "sf": {
+   "median": 200000,
+   "count": 134
+  },
+  "u2": {
+   "median": 265000,
+   "count": 544
+  },
+  "u34": {
+   "median": 280000,
+   "count": 243
+  }
+ }
+}
