@@ -1,4 +1,4 @@
-/* Geography: tract list, price lookup, and the same model run tract by tract. */
+/* Geography: tract list, property types, community totals, and a quiet integrity check on the data. */
 (function (root) {
   'use strict';
   const SFF = root.SFF = root.SFF || {};
@@ -42,5 +42,17 @@
     return (data.tracts || []).find(t => t.geoid === geoid) || null;
   }
 
-  SFF.tracts = { TRACTS, TYPES, PRICE_CATS, sample, sum, median, community, place };
+  /* runs when the page opens; problems go to the browser console, and missing values stay missing on the page */
+  function verify(data) {
+    const bad = [], t = data.tracts || [];
+    if (t.length !== TRACTS.length || TRACTS.some(x => t.filter(y => y.geoid === x.geoid).length !== 1)) bad.push('tract list is not the 14 North Lawndale tracts');
+    t.forEach(x => {
+      ['owner', 'renter'].forEach(k => { if (!x[k] || x[k].length !== 5 || x[k].some(v => typeof v !== 'number' || v < 0)) bad.push(x.name + ': ' + k + ' income counts incomplete'); });
+      Object.keys(PRICE_CATS).forEach(k => { const p = x.prices && x.prices[k]; if (!p || (p.median == null) !== !p.count) bad.push(x.name + ': ' + k + ' price and sales count disagree'); });
+    });
+    Object.keys(PRICE_CATS).forEach(k => { if (!data.pooledPrices || sum(t.map(x => x.prices[k].count)) !== data.pooledPrices[k].count) bad.push(k + ': tract sales do not add up to the community total'); });
+    return bad;
+  }
+
+  SFF.tracts = { verify, TRACTS, TYPES, PRICE_CATS, sample, sum, median, community, place };
 })(typeof window !== 'undefined' ? window : globalThis);

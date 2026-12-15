@@ -2,7 +2,7 @@
 
 **Live dashboard: https://prashanthicodes.github.io/Estimate-Buyer-Count/**
 
-How many North Lawndale households could potentially afford a home, and how that count changes when a financial gap is covered. Covers the whole community and its 14 census tracts, for single-family and two- to four-unit homes.
+How many North Lawndale renter and existing owner households could potentially afford a home, and how many more at each gap amount. The gap amount lowers the buyer's purchase price. Works for the whole community or one census tract, for single-family and two- to four-unit homes.
 
 Results are modeled estimates. They are not confirmed buyers or mortgage approvals.
 

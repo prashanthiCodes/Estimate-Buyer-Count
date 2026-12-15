@@ -3,94 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>North Lawndale household affordability</title>
-<meta name="claude:search" content="Interactive dashboard estimating how many North Lawndale renter and owner households could potentially afford a home, and how that count changes when a financial gap is covered. Controls for property type, price, mortgage terms, rent from other units and gap structure, with charts, scenario tables and a census tract map. Housing affordability calculator, gap analysis tool.">
-<link rel="stylesheet" href="affordability.css?v=1">
+<title>North Lawndale buyer affordability</title>
+<meta name="claude:search" content="Buyer affordability calculator for North Lawndale. Pick a property, households, mortgage assumptions and a gap amount that lowers the purchase price, and see the monthly cost, required income and how many renter and existing owner households could potentially afford it. Clean white cards with green, amber and red charts. Housing affordability estimator, financial gap calculator.">
+<meta name="description" content="How many North Lawndale households could potentially afford a home, and how that changes with the gap amount.">
+<link rel="stylesheet" href="affordability.css?v=2">
 </head>
 <body>
-<header>
-  <div><h1>2024 North Lawndale Housing Analysis</h1>
-  <p>How many households could potentially afford a home here, and what changes when a financial gap is covered.</p></div>
-  <div id="data-status"></div>
-</header>
+<header><h1>2024 North Lawndale Buyer Affordability Estimator</h1>
+<p>How many households could potentially afford a home, and how many more at each gap amount.</p></header>
 <div class="shell">
-  <aside class="card" aria-label="Scenario controls">
-    <fieldset><legend>Home</legend>
-      <div class="f"><label for="geo">Where</label><select id="geo"></select></div>
+  <aside class="card" aria-label="Inputs">
+    <fieldset><legend>Property</legend>
+      <div class="f"><label for="geo">Geography</label><select id="geo"></select></div>
       <div class="f"><div class="lab">Property type</div><div class="seg wrap" id="type" role="group" aria-label="Property type"></div></div>
-      <div class="f"><label for="price" id="price-label">Price</label><div class="money">$<input id="price" inputmode="numeric" autocomplete="off"></div><p class="fine" id="price-note"></p></div>
+      <div class="f"><label for="price" id="price-label">Property price</label><div class="money">$<input id="price" inputmode="numeric" autocomplete="off"></div><p class="fine" id="price-note"></p></div>
     </fieldset>
     <fieldset><legend>Households</legend>
-      <div class="seg" id="pop" role="group" aria-label="Household population"></div>
+      <div class="seg" id="pop" role="group" aria-label="Households"></div>
     </fieldset>
     <fieldset><legend>Financial gap</legend>
-      <div class="f"><div class="lab">Gap amount</div><div class="seg three" id="amt" role="group" aria-label="Gap amount"></div></div>
-      <div class="f" id="custom-f"><label for="custom">Custom amount</label><div class="money">$<input id="custom" inputmode="numeric" autocomplete="off"></div></div>
-      <div class="f"><div class="lab">How the money is used</div><div class="opt" id="structure" role="group" aria-label="Gap structure"></div></div>
-      <div id="dev-f">
-        <div class="f"><label for="devCost">Development cost</label><div class="money">$<input id="devCost" inputmode="numeric"></div><p class="fine" id="dev-note"></p></div>
-        <div class="f"><label for="equity">Developer equity</label><div class="money">$<input id="equity" inputmode="numeric"></div></div>
-        <div class="f"><label for="sellPct">Selling costs <output id="sellPct-o"></output></label><input type="range" id="sellPct" min="0" max="10" step="0.5"></div>
-        <div class="f"><div class="lab">Repaid after other financing</div><div class="seg" id="priority" role="group" aria-label="Repayment priority"></div></div>
-        <div class="f"><label for="months">Months until sale <output id="months-o"></output></label><input type="range" id="months" min="3" max="36" step="1"></div>
-      </div>
+      <div class="seg three" id="amt" role="group" aria-label="Gap amount"></div>
+      <div class="f" id="custom-f"><label for="custom">Custom gap amount</label><div class="money">$<input id="custom" inputmode="numeric" autocomplete="off"></div></div>
+      <p class="fine">Every dollar lowers the buyer's purchase price.</p>
     </fieldset>
-    <fieldset id="rent-f"><legend>Rent from other units</legend>
-      <label class="check"><input type="checkbox" id="rentOn"> <span>Count rent toward the buyer's income</span></label>
-      <div class="f grid2"><div><label class="lab" for="rentedUnits">Units rented</label><select id="rentedUnits"></select></div>
-      <div><label class="lab" for="rentPerUnit">Rent per unit</label><div class="money">$<input id="rentPerUnit" inputmode="numeric"></div></div></div>
-      <div class="f"><label for="vacancyPct">Vacancy <output id="vacancyPct-o"></output></label><input type="range" id="vacancyPct" min="0" max="30" step="1"></div>
-      <div class="f"><label for="collectionPct">Uncollected rent <output id="collectionPct-o"></output></label><input type="range" id="collectionPct" min="0" max="30" step="1"></div>
-      <div class="f"><label for="treatmentPct">Share of rent counted <output id="treatmentPct-o"></output></label><input type="range" id="treatmentPct" min="0" max="100" step="5"></div>
-      <p class="fine">Default rent is HUD's FY2027 fair market rent for two bedrooms in ZIP 60623. The 75% share already allows for vacancy, so raising vacancy as well is more cautious still.</p>
+    <fieldset id="rent-f"><legend>Rental income</legend>
+      <label class="check"><input type="checkbox" id="rentOn"> <span>Include rental income</span></label>
+      <div id="rent-in">
+        <div class="f grid2"><div><label class="lab" for="rentedUnits">Units rented</label><select id="rentedUnits"></select></div>
+        <div><label class="lab" for="rentPerUnit">Monthly rent each</label><div class="money">$<input id="rentPerUnit" inputmode="numeric"></div></div></div>
+        <div class="f"><label for="vacancyPct">Vacancy <output id="vacancyPct-o"></output></label><input type="range" id="vacancyPct" min="0" max="30" step="1"></div>
+        <div class="f"><label for="collectionPct">Uncollected rent <output id="collectionPct-o"></output></label><input type="range" id="collectionPct" min="0" max="30" step="1"></div>
+        <div class="f"><label for="treatmentPct">Share of rent counted <output id="treatmentPct-o"></output></label><input type="range" id="treatmentPct" min="0" max="100" step="5"></div>
+      </div>
+      <p class="fine">Rental income is optional and may not be fully counted by lenders.</p>
     </fieldset>
     <fieldset><legend>Mortgage assumptions</legend>
-      <div class="f"><label for="thresholdPct">Housing share of income <output id="thresholdPct-o"></output></label><input type="range" id="thresholdPct" min="20" max="45" step="1">
-        <div class="seg" id="thr" role="group" aria-label="Common thresholds"></div></div>
       <div class="f"><label for="ratePct">Interest rate <output id="ratePct-o"></output></label><input type="range" id="ratePct" min="3" max="10" step="0.125"></div>
       <div class="f"><label for="downPct">Down payment <output id="downPct-o"></output></label><input type="range" id="downPct" min="0" max="50" step="0.5"></div>
       <div class="f"><div class="lab">Loan term</div><div class="seg" id="years" role="group" aria-label="Loan term"></div></div>
       <div class="f"><label for="taxPct">Property tax, yearly <output id="taxPct-o"></output></label><input type="range" id="taxPct" min="0" max="4" step="0.05"></div>
-      <div class="f"><label for="pmiPct">PMI, yearly <output id="pmiPct-o"></output></label><input type="range" id="pmiPct" min="0" max="2" step="0.05"></div>
-      <div class="f"><label for="insurance">Insurance, yearly</label><div class="money">$<input id="insurance" inputmode="numeric"></div></div>
-      <div class="f"><button class="btn alt" id="reset" type="button">Reset everything</button></div>
+      <div class="f"><label for="insurance">Homeowners insurance, yearly</label><div class="money">$<input id="insurance" inputmode="numeric"></div></div>
+      <div class="f"><label for="pmiPct">PMI, yearly <output id="pmiPct-o"></output></label><input type="range" id="pmiPct" min="0" max="2" step="0.05"><p class="fine">PMI is estimated when the down payment is below 20%.</p></div>
+      <div class="f"><label for="thresholdPct">Maximum housing cost as % of income <output id="thresholdPct-o"></output></label><input type="range" id="thresholdPct" min="20" max="45" step="1">
+        <div class="seg" id="thr" role="group" aria-label="Common housing cost limits"></div></div>
+      <div class="f"><button class="btn" id="reset" type="button">Reset all</button></div>
     </fieldset>
   </aside>
 
-  <main>
-    <section class="card answer" aria-live="polite"><h2 id="headline"></h2><p class="lead" id="sub"></p><div class="kpis" id="kpis"></div></section>
+  <main id="results">
+    <section class="card answer"><h2 id="headline" aria-live="polite"></h2><dl class="chain" id="chain"></dl>
+      <p class="note" id="cap" hidden>The gap amount is more than the property price, so the adjusted price is held at $0.</p><div class="kpis" id="kpis"></div></section>
 
-    <section class="card"><h2>Who could potentially afford this home</h2>
-      <div class="key"><span><i class="ok"></i>Eligible under the model</span><span><i class="mid"></i>Uncertain: income group straddles the line</span><span><i class="no"></i>Priced out</span></div>
-      <div id="elig"></div></section>
+    <section class="card"><h2>Who could potentially afford this home</h2><div id="elig"></div>
+      <p class="fine">Uncertain: household income falls within the required income range.</p></section>
 
-    <section class="card"><h2>2024 household incomes against the income needed</h2><p class="lead" id="inc-lead"></p><div class="two" id="income" style="margin-top:14px"></div></section>
+    <section class="card"><h2>2024 household income distribution</h2><p class="lead">Required annual income: <b id="inc-need"></b></p><div class="two" id="income"></div>
+      <p class="fine">Households in a partially qualifying income range are counted as uncertain.</p></section>
 
-    <section class="card"><h2 id="gap-h">What each gap amount changes</h2><p class="lead" id="gap-lead"></p>
-      <div class="key" id="gap-key"></div><svg id="gapchart" height="270" role="img" aria-label="Potentially eligible households by gap amount"></svg>
-      <div class="scroll"><table id="scen"></table></div>
-      <p class="fine">Illustrative scenarios, not funding commitments. Uncertain households are included only in the upper bound.</p>
-      <div id="dev-out"></div>
-      <h3>Gap amount needed to reach each income group</h3><div class="scroll"><table id="steps"></table></div>
-      <h3>Gap amount needed to reach a sale price</h3>
-      <div class="solve"><div class="money">$<input id="target" inputmode="numeric" aria-label="Target sale price"></div><p id="target-out"></p></div>
-    </section>
+    <section class="card"><h2>Potentially eligible households by gap amount</h2>
+      <div class="key"><span><i class="ok"></i>Eligible (conservative estimate)</span><span><i class="mid"></i>Uncertain, included in the upper estimate</span></div>
+      <div id="gapchart"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Gap amount comparison table"><table id="scen"></table></div>
+      <p class="fine">Additional eligible is the increase over $0. Counts rise in steps because Census incomes are grouped in ranges.</p></section>
 
-    <div class="two"><section class="card"><h2>Monthly cost</h2><div id="payment"></div></section>
-      <section class="card"><h2 id="rentcmp-h"></h2><div id="rentcmp"></div></section></div>
+    <section class="card"><h2>Monthly cost</h2><div class="two cost"><dl id="loan"></dl><div><div class="pay" id="pay" aria-hidden="true"></div><dl id="cost"></dl></div></div>
+      <p class="fine">Excludes utilities, maintenance, HOA fees and other debts.</p></section>
 
-    <section class="card"><h2>Property types compared</h2><p class="lead" id="types-lead"></p><div class="scroll"><table id="types"></table></div></section>
-
-    <section class="card" id="tracts"><h2>The 14 census tracts</h2><div id="tract-body"></div></section>
-
-    <section class="card"><h2>How to read these estimates</h2><div id="methods"></div></section>
+    <section class="card" id="rent-card"><h2>With and without rental income</h2><p class="lead" id="rent-lead"></p><div class="scroll"><table id="rentcmp"></table></div><p class="fine" id="rent-use"></p></section>
+    <p class="foot">Modeled estimates based on income only. Not mortgage approvals.</p>
   </main>
 </div>
 <div id="tip" role="tooltip"></div>
-<script src="vendor/d3.v7.min.js"></script>
-<script src="js/mortgage-engine.js?v=1"></script><script src="js/rental-income.js?v=1"></script><script src="js/affordability-engine.js?v=1"></script>
-<script src="js/gap-financing.js?v=1"></script><script src="js/tract-analysis.js?v=1"></script><script src="js/workbook-loader.js?v=1"></script>
-<script src="data/data.js?v=1"></script><script src="data/boundaries.js?v=1"></script>
-<script src="js/visualizations.js?v=1"></script><script src="js/app.js?v=1"></script>
+<script src="js/mortgage-engine.js?v=2"></script><script src="js/rental-income.js?v=2"></script><script src="js/affordability-engine.js?v=2"></script>
+<script src="js/gap-financing.js?v=2"></script><script src="js/tract-analysis.js?v=2"></script><script src="data/data.js?v=2"></script>
+<script src="js/visualizations.js?v=2"></script><script src="js/app.js?v=2"></script>
 </body>
 </html>
