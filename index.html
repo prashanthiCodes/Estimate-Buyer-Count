@@ -6,17 +6,17 @@
 <title>North Lawndale buyer affordability</title>
 <meta name="claude:search" content="Buyer affordability calculator for North Lawndale. Pick a property, households, mortgage assumptions and a gap amount that lowers the purchase price, and see the monthly cost, required income and how many renter and existing owner households could potentially afford it. Clean white cards with green, amber and red charts. Housing affordability estimator, financial gap calculator.">
 <meta name="description" content="How many North Lawndale households could potentially afford a home, and how that changes with the gap amount.">
-<link rel="stylesheet" href="affordability.css?v=2">
+<link rel="stylesheet" href="affordability.css?v=6">
 </head>
 <body>
-<header><h1>2024 North Lawndale Buyer Affordability Estimator</h1>
-<p>How many households could potentially afford a home, and how many more at each gap amount.</p></header>
+<header><div><h1>2024 North Lawndale Buyer Affordability Estimator</h1>
+<p>How many households could potentially afford a home, and how many more at each gap amount.</p></div></header>
 <div class="shell">
-  <aside class="card" aria-label="Inputs">
+  <aside class="left" aria-label="Property, households and financial gap"><div class="card">
     <fieldset><legend>Property</legend>
       <div class="f"><label for="geo">Geography</label><select id="geo"></select></div>
-      <div class="f"><div class="lab">Property type</div><div class="seg wrap" id="type" role="group" aria-label="Property type"></div></div>
-      <div class="f"><label for="price" id="price-label">Property price</label><div class="money">$<input id="price" inputmode="numeric" autocomplete="off"></div><p class="fine" id="price-note"></p></div>
+      <div class="f"><div class="lab">Property type</div><div class="seg stack" id="type" role="group" aria-label="Property type"></div></div>
+      <div class="f"><label for="price" id="price-label">2024 Median Price</label><div class="money">$<input id="price" inputmode="numeric" autocomplete="off"></div><p class="fine" id="price-note"></p></div>
     </fieldset>
     <fieldset><legend>Households</legend>
       <div class="seg" id="pop" role="group" aria-label="Households"></div>
@@ -37,6 +37,31 @@
       </div>
       <p class="fine">Rental income is optional and may not be fully counted by lenders.</p>
     </fieldset>
+  </div></aside>
+
+  <main id="results">
+    <section class="card answer"><h2 id="headline" aria-live="polite"></h2><dl class="chain" id="chain"></dl>
+      <p class="note" id="cap" hidden>The gap amount is more than the property price, so the adjusted price is held at $0.</p><div class="kpis" id="kpis"></div></section>
+
+    <section class="card"><h2>Who could potentially afford this home</h2><div id="elig"></div>
+      <p class="fine">Uncertain: an income range that only partly meets the required income. It is not counted as eligible.</p></section>
+
+    <section class="card"><h2>2024 household income distribution</h2><p class="lead">Required annual income: <b id="inc-need"></b></p><div class="two" id="income"></div>
+      <p class="fine">An income range counts as eligible only when all of it meets the required income.</p></section>
+
+    <section class="card"><h2>Potentially eligible households by gap amount</h2>
+      <div id="gapchart"></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Gap amount comparison table"><table id="scen"></table></div>
+      <p class="fine">Additional eligible is the increase over $0. Counts rise in steps because Census incomes come in ranges.</p></section>
+
+    <section class="card"><h2>Monthly cost</h2><div class="two cost"><dl id="loan"></dl><div><div class="pay" id="pay" aria-hidden="true"></div><dl id="cost"></dl></div></div>
+      <p class="fine">Excludes utilities, maintenance, HOA fees and other debts.</p></section>
+
+    <section class="card" id="rent-card"><h2>With and without rental income</h2><p class="lead" id="rent-lead"></p><div class="scroll"><table id="rentcmp"></table></div><p class="fine" id="rent-use"></p></section>
+    <p class="foot">Modeled estimates based on income only. Not mortgage approvals. <a href="https://github.com/prashanthiCodes/Estimate-Buyer-Count/blob/main/docs/methodology.md" target="_blank" rel="noopener">Method and data sources</a></p>
+  </main>
+
+  <aside class="right" aria-label="Mortgage assumptions"><div class="card">
     <fieldset><legend>Mortgage assumptions</legend>
       <div class="f"><label for="ratePct">Interest rate <output id="ratePct-o"></output></label><input type="range" id="ratePct" min="3" max="10" step="0.125"></div>
       <div class="f"><label for="downPct">Down payment <output id="downPct-o"></output></label><input type="range" id="downPct" min="0" max="50" step="0.5"></div>
@@ -48,34 +73,12 @@
         <div class="seg" id="thr" role="group" aria-label="Common housing cost limits"></div></div>
       <div class="f"><button class="btn" id="reset" type="button">Reset all</button></div>
     </fieldset>
+  </div>
   </aside>
-
-  <main id="results">
-    <section class="card answer"><h2 id="headline" aria-live="polite"></h2><dl class="chain" id="chain"></dl>
-      <p class="note" id="cap" hidden>The gap amount is more than the property price, so the adjusted price is held at $0.</p><div class="kpis" id="kpis"></div></section>
-
-    <section class="card"><h2>Who could potentially afford this home</h2><div id="elig"></div>
-      <p class="fine">Uncertain: household income falls within the required income range.</p></section>
-
-    <section class="card"><h2>2024 household income distribution</h2><p class="lead">Required annual income: <b id="inc-need"></b></p><div class="two" id="income"></div>
-      <p class="fine">Households in a partially qualifying income range are counted as uncertain.</p></section>
-
-    <section class="card"><h2>Potentially eligible households by gap amount</h2>
-      <div class="key"><span><i class="ok"></i>Eligible (conservative estimate)</span><span><i class="mid"></i>Uncertain, included in the upper estimate</span></div>
-      <div id="gapchart"></div>
-      <div class="scroll" tabindex="0" role="region" aria-label="Gap amount comparison table"><table id="scen"></table></div>
-      <p class="fine">Additional eligible is the increase over $0. Counts rise in steps because Census incomes are grouped in ranges.</p></section>
-
-    <section class="card"><h2>Monthly cost</h2><div class="two cost"><dl id="loan"></dl><div><div class="pay" id="pay" aria-hidden="true"></div><dl id="cost"></dl></div></div>
-      <p class="fine">Excludes utilities, maintenance, HOA fees and other debts.</p></section>
-
-    <section class="card" id="rent-card"><h2>With and without rental income</h2><p class="lead" id="rent-lead"></p><div class="scroll"><table id="rentcmp"></table></div><p class="fine" id="rent-use"></p></section>
-    <p class="foot">Modeled estimates based on income only. Not mortgage approvals.</p>
-  </main>
 </div>
 <div id="tip" role="tooltip"></div>
-<script src="js/mortgage-engine.js?v=2"></script><script src="js/rental-income.js?v=2"></script><script src="js/affordability-engine.js?v=2"></script>
-<script src="js/gap-financing.js?v=2"></script><script src="js/tract-analysis.js?v=2"></script><script src="data/data.js?v=2"></script>
-<script src="js/visualizations.js?v=2"></script><script src="js/app.js?v=2"></script>
+<script src="js/mortgage-engine.js?v=6"></script><script src="js/rental-income.js?v=6"></script><script src="js/affordability-engine.js?v=6"></script>
+<script src="js/gap-financing.js?v=6"></script><script src="js/tract-analysis.js?v=6"></script><script src="data/data.js?v=6"></script>
+<script src="js/visualizations.js?v=6"></script><script src="js/app.js?v=6"></script>
 </body>
 </html>

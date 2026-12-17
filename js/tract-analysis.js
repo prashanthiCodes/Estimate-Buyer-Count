@@ -7,12 +7,12 @@
     '17031838700', '17031841500', '17031843000', '17031843100', '17031843300', '17031843400', '17031844700']
     .map(g => ({ geoid: g, number: g.slice(5, 9), name: 'Tract ' + g.slice(5, 9) }));
 
-  /* three- and four-unit homes share one reference price; separate medians are not supplied */
+  /* three- and four-unit homes are one type because they share one reference price.
+     units = most units the type can have; rented = units rented out unless the user changes it */
   const TYPES = [
-    { key: 'sf', label: 'Single-family', noun: 'single-family home', units: 1, price: 'sf' },
-    { key: 'u2', label: 'Two-unit', noun: 'two-unit building', units: 2, price: 'u2' },
-    { key: 'u3', label: 'Three-unit', noun: 'three-unit building', units: 3, price: 'u34' },
-    { key: 'u4', label: 'Four-unit', noun: 'four-unit building', units: 4, price: 'u34' }
+    { key: 'sf', label: 'Single Family Homes', noun: 'single-family home', units: 1, rented: 0, price: 'sf' },
+    { key: 'u2', label: '2 Unit', noun: '2-unit building', units: 2, rented: 1, price: 'u2' },
+    { key: 'u34', label: '3 or 4 Unit', noun: '3- or 4-unit building', units: 4, rented: 2, price: 'u34' }
   ];
   const PRICE_CATS = { sf: 'Single-family', u2: 'Two-unit', u34: 'Three-/four-unit combined' };
 

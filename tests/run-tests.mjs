@@ -59,13 +59,13 @@ await t('published data: community results match the independent recalculation',
   assert.deepEqual([whole.prices.sf.median, whole.prices.u2.median, whole.prices.u34.median], [200000, 265000, 280000]);
   assert.deepEqual(look(whole, 'sf'), [68454, 1757, 3120, 1735, 2328]); assert.deepEqual(look(whole, 'sf', {}, 75000), [44909, 3120, 5257, 2328, 2905]);
   assert.deepEqual(look(whole, 'u2'), [88860, 990, 1757, 1287, 1735]); assert.deepEqual(look(whole, 'u2', { rentOn: true }), [75090, 990, 1757, 1287, 1735]);
-  assert.deepEqual(look(whole, 'u3', { rentOn: true }), [66029, 1757, 3120, 1735, 2328]); assert.deepEqual(look(whole, 'u4', { rentOn: true }), [52259, 1757, 3120, 1735, 2328]);
+  assert.deepEqual(look(whole, 'u34', { rentOn: true, rentedUnits: 2 }), [66029, 1757, 3120, 1735, 2328]); assert.deepEqual(look(whole, 'u34', { rentOn: true, rentedUnits: 3 }), [52259, 1757, 3120, 1735, 2328]);
 });
 await t('published data: tract results match the independent recalculation', () => {
   const at = n => DATA.tracts.find(x => x.number === n);
   assert.deepEqual(look(at('2909'), 'sf'), [68454, 236, 558, 111, 201]); assert.deepEqual(look(at('2925'), 'sf'), [60448, 309, 534, 243, 330]);
   assert.deepEqual(look(at('8431'), 'sf'), [168207, 0, 77, 0, 97]); assert.deepEqual(look(at('8387'), 'u2'), [91214, 23, 106, 68, 174]);
-  assert.deepEqual(look(at('2925'), 'u3'), [54798, 309, 534, 243, 330]); assert.deepEqual(look(at('8434'), 'u4'), [38944, 37, 134, 177, 199]);
+  assert.deepEqual(look(at('2925'), 'u34'), [54798, 309, 534, 243, 330]); assert.deepEqual(look(at('8434'), 'u34'), [38944, 37, 134, 177, 199]);
   assert.equal(at('8386').prices.sf.median, null); assert.equal(at('8386').prices.sf.count, 0);
 });
 
@@ -84,6 +84,12 @@ await t('loader reports a blank count and a price discrepancy, and overwrites ne
   assert.match(f, /No missing income counts/); assert.match(f, /Two-unit medians/); assert.equal(d.tracts[1].owner[0], null);
   const i = 3, calc = d.original.u24Rows.slice(1).filter(r => workbook.geoid(r[4]) === d.tracts[i].geoid && r[3] === 2).map(r => r[2]);
   near(d.tracts[i].prices.u2.median, tracts.median(calc) + 5000);
+});
+await t('three property types; 3 or 4 Unit uses the combined price', () => {
+  assert.deepEqual(tracts.TYPES.map(x => x.label), ['Single Family Homes', '2 Unit', '3 or 4 Unit']); assert.equal(tracts.TYPES[2].price, 'u34');
+});
+await t('brief example: $75,098 required counts only the $100,000 and above group', () => {
+  const r = afford.count(R, 75098); assert.deepEqual(r.byBin.map(b => b.status), ['ineligible', 'ineligible', 'ineligible', 'uncertain', 'eligible']); assert.equal(r.conservative, 990);
 });
 await t('prohibited wording is absent from the page and scripts', () => {
   const bad = new RegExp('sub' + 'sid', 'i'); for (const dir of ['..', '../js', '../docs', '../data']) for (const f of fs.readdirSync(path.join(here, dir))) if (/\.(js|html|css|md|json)$/.test(f)) assert.ok(!bad.test(fs.readFileSync(path.join(here, dir, f), 'utf8')), f); });

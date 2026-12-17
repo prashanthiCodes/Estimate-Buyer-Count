@@ -7,9 +7,8 @@
   const usd = v => v == null ? 'n/a' : '$' + n0(v);
   const usdK = v => !v ? '$0' : v % 1000 ? usd(v) : '$' + n0(v / 1000) + 'K';
   const pct = v => v == null || !isFinite(v) ? 'n/a' : (v * 100).toFixed(v > 0 && v < .1 ? 1 : 0) + '%';
-  const range = r => !r ? 'n/a' : r.conservative === r.upper ? n0(r.upper) : n0(r.conservative) + '–' + n0(r.upper);
   const CLS = { eligible: 'ok', uncertain: 'mid', ineligible: 'no' };
-  const WORD = { eligible: 'Eligible', uncertain: 'Uncertain', ineligible: 'Not yet eligible' };
+  const WORD = { eligible: 'Eligible', uncertain: 'Uncertain, not counted', ineligible: 'Not yet eligible' };
   const missing = name => `<div><h3>${name}</h3><p class="fine">Not available: an income count is missing.</p></div>`;
 
   const tip = $('tip');
@@ -33,17 +32,17 @@
   function incomes(el, groups) {
     /* one shared scale, so renter and owner columns can be compared */
     const mx = Math.max(...groups.flatMap(([, r]) => r ? r.byBin.map(b => b.n / r.total) : [0]));
-    el.innerHTML = groups.map(([name, r]) => !r ? missing(name) : `<div><h3>${name}, ${n0(r.total)}</h3><div class="cols">${r.byBin.map(b => `<div data-tip="${b.bin.label}\n${n0(b.n)} households, ${pct(b.n / r.total)}\n${WORD[b.status]}"><b>${n0(b.n)}</b><span>${pct(b.n / r.total)}</span><i class="${CLS[b.status]}" style="height:${(b.n / r.total / mx * 158).toFixed(1)}px"></i></div>`).join('')}</div>
-      <div class="xl">${r.byBin.map(b => `<div>${b.bin.short}<em>${WORD[b.status]}</em></div>`).join('')}</div></div>`).join('');
+    el.innerHTML = groups.map(([name, r]) => !r ? missing(name) : `<div><h3>${name}, ${n0(r.total)}</h3><div class="cols">${r.byBin.map(b => `<div data-tip="${b.bin.label}\n${n0(b.n)} households, ${pct(b.n / r.total)}\n${WORD[b.status]}"><b>${n0(b.n)}</b><span>${pct(b.n / r.total)}</span><i class="${CLS[b.status]}" style="height:${(b.n / r.total / mx * 136).toFixed(1)}px"></i></div>`).join('')}</div>
+      <div class="xl">${r.byBin.map(b => `<div>${b.bin.short}<em>${WORD[b.status].split(',')[0]}</em></div>`).join('')}</div></div>`).join('');
   }
 
-  /* one column per gap amount: solid = conservative count, hatched = uncertain, top = upper estimate */
+  /* one column per gap amount: the eligible count */
   function scenarios(el, groups, selected) {
-    const mx = Math.max(1, ...groups.flatMap(([, list]) => list.map(q => q.r ? q.r.upper : 0)));
+    const mx = Math.max(1, ...groups.flatMap(([, list]) => list.map(q => q.n || 0)));
     el.className = groups.length > 1 ? 'two' : '';
-    el.innerHTML = groups.map(([name, list]) => list.some(q => !q.r) ? missing(name) : `<div><h3>${name}</h3><div class="cols sc" style="--n:${list.length}">${list.map(q => `<div data-tip="${usd(q.amount)} gap amount\nEligible (conservative): ${n0(q.r.conservative)}\nUpper estimate: ${n0(q.r.upper)}\nRequired annual income: ${usd(q.required)}"><b>${n0(q.r.conservative)}</b><span>${q.r.uncertain ? 'to ' + n0(q.r.upper) : '&nbsp;'}</span><i class="mid" style="height:${(q.r.uncertain / mx * 190).toFixed(1)}px"></i><i class="ok" style="height:${(q.r.conservative / mx * 190).toFixed(1)}px"></i></div>`).join('')}</div>
+    el.innerHTML = groups.map(([name, list]) => list.some(q => q.n == null) ? missing(name) : `<div><h3>${name}</h3><div class="cols sc" style="--n:${list.length}">${list.map(q => `<div data-tip="${usd(q.amount)} gap amount\n${n0(q.n)} potentially eligible\nRequired annual income: ${usd(q.required)}"><b>${n0(q.n)}</b><i class="ok" style="height:${(q.n / mx * 150).toFixed(1)}px"></i></div>`).join('')}</div>
       <div class="xl sc" style="--n:${list.length}">${list.map(q => `<div class="${q.key === selected ? 'sel' : ''}">${q.key === 'c' ? 'Custom ' : ''}${usdK(q.amount)}<em class="${q.added > 0 ? 'g' : ''}">${q.amount === 0 ? 'Baseline' : '+' + n0(q.added)}</em></div>`).join('')}</div></div>`).join('');
   }
 
-  SFF.viz = { $, esc, n0, usd, usdK, pct, range, bindTip, eligibility, incomes, scenarios };
+  SFF.viz = { $, esc, n0, usd, usdK, pct, bindTip, eligibility, incomes, scenarios };
 })();
